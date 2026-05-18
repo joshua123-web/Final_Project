@@ -14,7 +14,7 @@ export default function Home() {
   useEffect(() => { loadSavedCities(); }, []);
 
   async function loadSavedCities() {
-    // Fetch 1: GET saved cities from our backend (reads Supabase)
+    
     const res = await fetch('/api/cities');
     const data = await res.json();
     if (Array.isArray(data)) setSavedCities(data);
@@ -25,7 +25,7 @@ export default function Home() {
     setError('');
     setWeather(null);
     setLoading(true);
-    // Fetch 2: GET weather from our backend (calls Weatherstack)
+    
     const res = await fetch(`/api/weather?city=${encodeURIComponent(city)}`);
     const data = await res.json();
     setLoading(false);
@@ -34,7 +34,7 @@ export default function Home() {
   }
 
   async function handleSave() {
-    // Fetch 3: POST city to our backend (writes to Supabase)
+    
     await fetch('/api/cities', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
