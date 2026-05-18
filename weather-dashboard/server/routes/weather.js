@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const fetch = require('node-fetch');
 
-// GET /api/weather?city=London
+
 router.get('/', async (req, res) => {
   const { city } = req.query;
   if (!city) return res.status(400).json({ error: 'city is required' });
